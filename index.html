@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soulmate Web Studio — Website & Custom Link Bio</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Video Laptop (bg-1.mp4) & HP (bg-2.mp4) -->
+    <div class="video-stage">
+        <video autoplay muted loop playsinline class="bg-video desktop-only">
+            <source src="bg-1.mp4" type="video/mp4">
+        </video>
+        <video autoplay muted loop playsinline class="bg-video mobile-only">
+            <source src="bg-2.mp4" type="video/mp4">
+        </video>
+        <div class="video-dark-mesh"></div>
+    </div>
+
+    <!-- Ornamen Arsitektur Geometris & HUD -->
+    <div class="arch-grid-overlay"></div>
+    <div class="arch-glow-orb orb-purple"></div>
+    <div class="arch-glow-orb orb-blue"></div>
+
+    <div class="hud-bracket top-left"><span>SYS.01 // ARCH</span></div>
+    <div class="hud-bracket top-right"><span>PKU.ID // 2026</span></div>
+    <div class="hud-bracket bottom-left"></div>
+    <div class="hud-bracket bottom-right"></div>
+
+    <main class="studio-wrapper">
+
+        <!-- 1. Kartu Profil & Tombol Sosmed -->
+        <section class="glass-card hero-card">
+            <div class="arch-card-corner tl"></div>
+            <div class="arch-card-corner tr"></div>
+            <div class="arch-card-corner bl"></div>
+            <div class="arch-card-corner br"></div>
+
+            <div class="profile-avatar-box">
+                <div class="rotating-ring"></div>
+                <div class="avatar-inner">
+                    <img src="logo-studio.png" alt="Soulmate Web Studio" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="avatar-fallback">SWS</div>
+                </div>
+            </div>
+
+            <div class="status-pill">
+                <span class="pulse-dot"></span> OPEN PROJECT • PEKANBARU
+            </div>
+
+            <h1 class="brand-name">SOULMATE WEB STUDIO</h1>
+            <p class="brand-tagline">Modern Landing Page, Custom Link Bio & Convert Desain ke Kode HTML/CSS Responsif Tanpa Biaya Bulanan.</p>
+
+            <!-- Tombol WA, IG, TikTok, YT -->
+            <div class="social-grid">
+                <a href="https://wa.me/6285668186255." target="_blank" class="soc-btn wa-btn">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://www.instagram.com/soulmate_web_studio_official6?evlk=aXl5a3kyNnNwNjlq" target="_blank" class="soc-btn ig-btn">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+                <a href="https://tiktok.com/@soulmate_web_studio" target="_blank" class="soc-btn tt-btn">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <span>TikTok</span>
+                </a>
+                <a href="https://youtube.com/@soulmate_web_studio_official?si=53w2MBI8eORWsCxT" target="_blank" class="soc-btn yt-btn">
+                    <i class="fa-brands fa-youtube"></i>
+                    <span>YouTube</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Katalog 3 Layanan Utama -->
+        <section class="section-block">
+            <div class="section-header">
+                <span class="sec-code">01 // LAYANAN UTAMA</span>
+                <h2>Katalog Jasa Digital</h2>
+                <p>Bayar sekali untuk selamanya. Kode bersih, ringan, dan responsif di HP maupun laptop.</p>
+            </div>
+
+            <div class="services-grid">
+                <article class="glass-card service-card">
+                    <div class="service-top">
+                        <div class="service-icon"><i class="fa-solid fa-store"></i></div>
+                        <span class="price-badge">Mulai Rp 150rb</span>
+                    </div>
+                    <h3>Landing Page UMKM & Custom Link Bio</h3>
+                    <p class="service-desc">Website profil usaha, katalog produk/menu, tombol order otomatis ke WhatsApp, dan integrasi Google Maps.</p>
+                    <ul class="tier-list">
+                        <li><span>Basic</span> <strong>Rp 150.000</strong></li>
+                        <li><span>Standar</span> <strong>Rp 350.000</strong></li>
+                        <li><span>Premium</span> <strong>Rp 650.000</strong></li>
+                    </ul>
+                    <button type="button" class="cyber-btn" onclick="selectService('lp', 'Standar')">
+                        <span>Pilih Layanan Ini</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="glass-card service-card featured-card">
+                    <div class="featured-ribbon">PALING LARIS</div>
+                    <div class="service-top">
+                        <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+                        <span class="price-badge">Mulai Rp 150rb</span>
+                    </div>
+                    <h3>Convert Desain Canva / Figma ke HTML & CSS</h3>
+                    <p class="service-desc">Ubah desain Link Bio atau halaman Canva menjadi website asli yang responsif di HP dan bebas watermark.</p>
+                    <ul class="tier-list">
+                        <li><span>Basic</span> <strong>Rp 150.000</strong></li>
+                        <li><span>Standar</span> <strong>Rp 300.000</strong></li>
+                        <li><span>Premium</span> <strong>Rp 550.000</strong></li>
+                    </ul>
+                    <button type="button" class="cyber-btn" onclick="selectService('convert', 'Standar')">
+                        <span>Pilih Layanan Ini</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </article>
+
+                <article class="glass-card service-card">
+                    <div class="service-top">
+                        <div class="service-icon"><i class="fa-solid fa-film"></i></div>
+                        <span class="price-badge">Mulai Rp 150rb</span>
+                    </div>
+                    <h3>Custom Link Bio & Background Video</h3>
+                    <p class="service-desc">Pengganti Linktree eksklusif dengan latar video bergerak, efek kaca modern, dan tombol sosmed interaktif.</p>
+                    <ul class="tier-list">
+                        <li><span>Basic</span> <strong>Rp 150.000</strong></li>
+                        <li><span>Standar</span> <strong>Rp 250.000</strong></li>
+                        <li><span>Premium</span> <strong>Rp 400.000</strong></li>
+                    </ul>
+                    <button type="button" class="cyber-btn" onclick="selectService('video', 'Standar')">
+                        <span>Pilih Layanan Ini</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </article>
+            </div>
+        </section><!-- 3. Kalkulator Simulasi Harga Otomatis -->
+        <section class="glass-card calculator-card" id="kalkulator-section">
+            <div class="arch-card-corner tl"></div>
+            <div class="arch-card-corner br"></div>
+
+            <div class="section-header left-align">
+                <span class="sec-code">02 // ESTIMASI BIAYA</span>
+                <h2>Simulasi Harga Otomatis</h2>
+                <p>Pilih layanan dan tingkatan paket untuk menghitung biaya serta langsung konsultasi via WhatsApp.</p>
+            </div>
+
+            <div class="calc-form">
+                <div class="form-group">
+                    <label for="calc-service">Pilih Jenis Layanan</label>
+                    <select id="calc-service" onchange="calculateTotal()">
+                        <option value="lp">Landing Page UMKM & Custom Link Bio Modern</option>
+                        <option value="convert">Convert Desain Canva / Figma ke Kode HTML & CSS</option>
+                        <option value="video">Custom Link Bio Modern & Background Video</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="calc-tier">Pilih Tingkatan Paket</label>
+                    <select id="calc-tier" onchange="calculateTotal()">
+                        <option value="Basic">Paket Basic (Hemat & Cepat)</option>
+                        <option value="Standar" selected>Paket Standar (Direkomendasikan)</option>
+                        <option value="Premium">Paket Premium (Fitur Lengkap & Custom)</option>
+                    </select>
+                </div>
+
+                <div class="calc-result-box">
+                    <div class="result-info">
+                        <span class="result-label">Estimasi Total Investasi:</span>
+                        <div class="result-price" id="display-price">Rp 350.000</div>
+                        <span class="result-note">Bayar sekali selamanya • Sudah responsif HP & Laptop</span>
+                    </div>
+                    <a href="#" id="order-wa-btn" target="_blank" class="cyber-btn order-cta">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>Pesan Paket Ini</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Testimoni Klien -->
+        <section class="section-block">
+            <div class="section-header">
+                <span class="sec-code">03 // KEPERCAYAAN KLIEN</span>
+                <h2>Testimoni & Pengalaman</h2>
+                <p>Cerita dari pemilik usaha lokal yang telah menggunakan jasa Soulmate Web Studio.</p>
+            </div>
+
+            <div class="testi-grid">
+                <article class="glass-card testi-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testi-quote">"Pengerjaannya cepat banget dan komunikatif. Sistem jadwal booking studio kami jadi jauh lebih tertata dan gampang dipantau lewat Google Calendar."</p>
+                    <div class="testi-author">
+                        <div class="author-badge">DS</div>
+                        <div>
+                            <h4>Daksa Studio</h4>
+                            <span>Photo Studio • Pekanbaru</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-card testi-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testi-quote">"Tampilan katalog menunya rapi dan hangat sesuai konsep toko kami. Pelanggan tinggal klik menu dan masuk ke keranjang belanja, setelah itu langsung terhubung ke WhatsApp untuk pemesanan."</p>
+                    <div class="testi-author">
+                        <div class="author-badge">AP</div>
+                        <div>
+                            <h4>Dapoer Mama</h4>
+                            <span>Bakery, Dessert, & Pastry</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-card testi-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testi-quote">"Awalnya cuma pakai link biasa, setelah dibikinkan versi website oleh Soulmate Web Studio tampilannya jadi jauh lebih profesional dan ringan dibuka di HP."</p>
+                    <div class="testi-author">
+                        <div class="author-badge">UM</div>
+                        <div>
+                            <h4>Klien UMKM Lokal</h4>
+                            <span>Retail & Jasa Kreatif</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="studio-footer">
+            <p>© 2026 <strong>Soulmate Web Studio</strong> • Pekanbaru, Riau</p>
+            <span>Crafted with Precision HTML, CSS & JavaScript</span>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

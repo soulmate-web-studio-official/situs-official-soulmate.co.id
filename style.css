@@ -1,0 +1,734 @@
+/* =========================================
+   1. VARIABEL TEMA & DASAR
+   ========================================= */
+:root {
+    --bg-base: #06060c;
+    --glass-bg: rgba(14, 15, 28, 0.58);
+    --glass-border: rgba(139, 92, 246, 0.32);
+    --purple-neon: #8b5cf6;
+    --blue-neon: #3b82f6;
+    --cyan-accent: #38bdf8;
+    --text-white: #f8fafc;
+    --text-muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-white);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* =========================================
+   2. VIDEO BACKGROUND ADAPTIF (LAPTOP VS HP)
+   ========================================= */
+.video-stage {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #121026 0%, #05050a 100%);
+}
+
+.bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    opacity: 0.72;
+}
+
+/* Tampilkan bg-1.mp4 di Laptop/Desktop (> 768px) */
+.desktop-only {
+    display: block;
+}
+
+.mobile-only {
+    display: none;
+}
+
+/* Otomatis ganti ke bg-2.mp4 di HP (<= 768px) */
+@media (max-width: 768px) {
+    .desktop-only {
+        display: none;
+    }
+    .mobile-only {
+        display: block;
+    }
+}
+
+.video-dark-mesh {
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(circle at center, rgba(6, 6, 12, 0.35) 0%, rgba(6, 6, 12, 0.85) 100%),
+        linear-gradient(180deg, rgba(139, 92, 246, 0.08) 0%, rgba(59, 130, 246, 0.08) 100%);
+}
+
+/* =========================================
+   3. ORNAMEN ARSITEKTUR BERLAPIS & HUD
+   ========================================= */
+.arch-grid-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image: 
+        linear-gradient(to right, rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+}
+
+.arch-glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(95px);
+    z-index: -2;
+    pointer-events: none;
+    animation: pulseGlow 12s infinite alternate ease-in-out;
+}
+
+.orb-purple {
+    width: 360px;
+    height: 360px;
+    background: rgba(139, 92, 246, 0.25);
+    top: -90px;
+    left: -90px;
+}
+
+.orb-blue {
+    width: 380px;
+    height: 380px;
+    background: rgba(59, 130, 246, 0.22);
+    bottom: -100px;
+    right: -90px;
+    animation-delay: -6s;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.5; }
+    100% { transform: scale(1.18) translate(25px, -25px); opacity: 0.85; }
+}
+
+/* Bingkai Sudut Arsitektur (HUD Brackets) */
+.hud-bracket {
+    position: fixed;
+    width: 38px;
+    height: 38px;
+    border-color: rgba(56, 189, 248, 0.45);
+    border-style: solid;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.hud-bracket span {
+    position: absolute;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: rgba(56, 189, 248, 0.65);
+    white-space: nowrap;
+}
+
+.top-left { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
+.top-left span { top: 6px; left: 10px; }
+
+.top-right { top: 14px; right: 14px; border-width: 2px 2px 0 0; }
+.top-right span { top: 6px; right: 10px; }
+
+.bottom-left { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; }
+.bottom-right { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }/* =========================================
+   4. TATA LETAK UTAMA & KARTU GLASSMORPHISM
+   ========================================= */
+.studio-wrapper {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Ornamen Sudut Arsitektur di Dalam Kartu */
+.arch-card-corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--cyan-accent);
+    border-style: solid;
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+.arch-card-corner.tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; border-top-left-radius: 6px; }
+.arch-card-corner.tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; border-top-right-radius: 6px; }
+.arch-card-corner.bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
+.arch-card-corner.br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
+
+/* =========================================
+   5. HERO CARD, AVATAR BERPUTAR & SOSMED
+   ========================================= */
+.hero-card {
+    max-width: 540px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 42px 28px 36px;
+    text-align: center;
+}
+
+.profile-avatar-box {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 18px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rotating-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px dashed rgba(56, 189, 248, 0.65);
+    border-top-color: var(--purple-neon);
+    border-bottom-color: var(--blue-neon);
+    animation: spinRing 14s linear infinite;
+}
+
+@keyframes spinRing {
+    100% { transform: rotate(360deg); }
+}
+
+.avatar-inner {
+    width: 94px;
+    height: 94px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #16182c, #0b0c16);
+    border: 2px solid rgba(139, 92, 246, 0.5);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.4);
+}
+
+.avatar-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-fallback {
+    display: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #a78bfa, #38bdf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 99px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--cyan-accent);
+    margin-bottom: 14px;
+}
+
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+    animation: blinkDot 1.8s infinite ease-in-out;
+}
+
+@keyframes blinkDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.brand-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ffffff, #c4b5fd, #7dd3fc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.brand-tagline {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 26px;
+}
+
+/* Grid 4 Tombol Sosial Media Responsif */
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.soc-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 16px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.soc-btn i {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.soc-btn:hover {
+    transform: translateY(-3px);
+}
+
+.soc-btn:hover i {
+    transform: scale(1.15);
+}
+
+.wa-btn:hover { background: rgba(34, 197, 94, 0.2); border-color: #22c55e; box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25); }
+.ig-btn:hover { background: rgba(236, 72, 153, 0.2); border-color: #ec4899; box-shadow: 0 8px 20px rgba(236, 72, 153, 0.25); }
+.tt-btn:hover { background: rgba(56, 189, 248, 0.2); border-color: #38bdf8; box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25); }
+.yt-btn:hover { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; box-shadow: 0 8px 20px rgba(239, 68, 68, 0.25); }
+/* =========================================
+   6. KATALOG LAYANAN & TOMBOL CYBER RESPONSIF
+   ========================================= */
+.section-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-header.left-align {
+    text-align: left;
+}
+
+.sec-code {
+    display: inline-block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--cyan-accent);
+    margin-bottom: 6px;
+}
+
+.section-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.section-header p {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.section-header.left-align p {
+    margin: 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan-accent);
+    box-shadow: 0 20px 40px rgba(56, 189, 248, 0.18);
+}
+
+.featured-card {
+    border-color: rgba(139, 92, 246, 0.65);
+    background: linear-gradient(160deg, rgba(139, 92, 246, 0.16), rgba(14, 15, 28, 0.72));
+}
+
+.featured-ribbon {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: linear-gradient(90deg, var(--purple-neon), var(--blue-neon));
+    color: #ffffff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 4px 12px;
+    border-radius: 99px;
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.5);
+}
+
+.service-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.service-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: rgba(139, 92, 246, 0.16);
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--cyan-accent);
+}
+
+.price-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.15);
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+.service-card h3 {
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.service-desc {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.tier-list {
+    list-style: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 14px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tier-list li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+.tier-list li strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Tombol Cyber Interaktif */
+.cyber-btn {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.25), rgba(59, 130, 246, 0.25));
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.cyber-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    transition: left 0.5s ease;
+}
+
+.cyber-btn:hover::after {
+    left: 100%;
+}
+
+.cyber-btn:hover {
+    background: linear-gradient(90deg, var(--purple-neon), var(--blue-neon));
+    border-color: transparent;
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.45);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   7. KALKULATOR HARGA & TESTIMONI
+   ========================================= */
+.calculator-card {
+    padding: 34px 28px;
+}
+
+.calc-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.form-group select {
+    padding: 13px 14px;
+    border-radius: 13px;
+    background: rgba(10, 11, 20, 0.85);
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    color: #ffffff;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.form-group select:focus {
+    border-color: var(--cyan-accent);
+}
+
+.calc-result-box {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.result-label {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.result-price {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--cyan-accent);
+    margin: 4px 0;
+}
+
+.result-note {
+    font-size: 11.5px;
+    color: #cbd5e1;
+}
+
+.order-cta {
+    width: auto;
+    min-width: 210px;
+    background: linear-gradient(90deg, #16a34a, #22c55e);
+    border: none;
+}
+
+.order-cta:hover {
+    background: linear-gradient(90deg, #15803d, #16a34a);
+    box-shadow: 0 8px 24px rgba(34, 197, 94, 0.4);
+}
+
+/* Grid Testimoni */
+.testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.testi-card {
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.stars {
+    color: #fbbf24;
+    font-size: 13px;
+    display: flex;
+    gap: 4px;
+}
+
+.testi-quote {
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.65;
+    font-style: italic;
+}
+
+.testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.author-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple-neon), var(--blue-neon));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.testi-author h4 {
+    font-size: 13.5px;
+    color: #ffffff;
+}
+
+.testi-author span {
+    font-size: 11.5px;
+    color: var(--text-muted);
+}
+
+/* Footer */
+.studio-footer {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* =========================================
+   8. RESPONSIF UNTUK LAYAR HP & TABLET
+   ========================================= */
+@media (max-width: 860px) {
+    .services-grid,
+    .testi-grid {
+        grid-template-columns: 1fr;
+    }
+    .calc-form {
+        grid-template-columns: 1fr;
+    }
+    .calc-result-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .order-cta {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand-name {
+        font-size: 20px;
+    }
+    .hero-card {
+        padding: 34px 20px 28px;
+    }
+    .hud-bracket {
+        width: 24px;
+        height: 24px;
+    }
+    .hud-bracket span {
+        display: none;
+    }
+}
